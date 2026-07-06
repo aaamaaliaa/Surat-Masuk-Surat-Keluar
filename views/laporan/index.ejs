@@ -1,0 +1,194 @@
+<%- include('../partials/header') %>
+
+<style>
+  .container-fluid {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+    position: relative;
+  }
+  
+  .container-fluid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(107, 114, 128, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(75, 85, 99, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .container-fluid > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .h3 {
+    color: #1f2937;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  
+  .border-bottom {
+    border-bottom: 2px solid #e5e7eb !important;
+  }
+  
+  .btn-danger {
+    background-color: #ef4444;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+    color: #ffffff;
+  }
+  
+  .btn-danger:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  }
+  
+  .btn-danger i {
+    margin-right: 0.5rem;
+  }
+  
+  .card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    background-color: #ffffff;
+  }
+  
+  .card-header {
+    background-color: #f3f4f6 !important;
+    color: #374151;
+    font-weight: 600 !important;
+    font-size: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid #e5e7eb;
+  }
+  
+  .card-body {
+    padding: 1.5rem;
+  }
+  
+  .d-flex {
+    padding-top: 1rem;
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+    <h1 class="h3">Laporan Surat</h1>
+    <a href="/laporan/export/pdf" class="btn btn-danger btn-sm">
+      <i class="bi bi-file-earmark-pdf"></i> Cetak PDF
+    </a>
+  </div>
+
+  <%- include('../partials/messages') %>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-white fw-bold">
+      Grafik Surat Masuk & Keluar per Bulan
+    </div>
+    <div class="card-body">
+      <canvas id="laporanChart" height="120"></canvas>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const bulanLabels = [
+    'Jan','Feb','Mar','Apr','Mei','Jun',
+    'Jul','Agu','Sep','Okt','Nov','Des'
+  ];
+
+  // ✅ Aman: JSON tidak menyebabkan error sintaks
+  const dataMasuk = JSON.parse('<%- JSON.stringify(masukData || []) %>');
+  const dataKeluar = JSON.parse('<%- JSON.stringify(keluarData || []) %>');
+
+  const totalMasuk = Array(12).fill(0);
+  const totalKeluar = Array(12).fill(0);
+
+  dataMasuk.forEach(d => totalMasuk[d.bulan - 1] = d.total);
+  dataKeluar.forEach(d => totalKeluar[d.bulan - 1] = d.total);
+
+  const ctx = document.getElementById('laporanChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: bulanLabels,
+      datasets: [
+        {
+          label: 'Surat Masuk',
+          data: totalMasuk,
+          backgroundColor: 'rgba(96, 165, 250, 0.8)',
+          borderColor: 'rgba(59, 130, 246, 1)',
+          borderWidth: 1,
+          borderRadius: 8
+        },
+        {
+          label: 'Surat Keluar',
+          data: totalKeluar,
+          backgroundColor: 'rgba(107, 114, 128, 0.8)',
+          borderColor: 'rgba(75, 85, 99, 1)',
+          borderWidth: 1,
+          borderRadius: 8
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { 
+          position: 'top',
+          labels: {
+            font: { size: 13, weight: '600' },
+            color: '#374151',
+            padding: 15
+          }
+        },
+        title: {
+          display: true,
+          text: 'Statistik Surat per Bulan',
+          font: { size: 16, weight: '700' },
+          color: '#1f2937',
+          padding: { top: 10, bottom: 20 }
+        }
+      },
+      scales: {
+        y: { 
+          beginAtZero: true,
+          ticks: {
+            color: '#6b7280',
+            font: { size: 12 }
+          },
+          grid: {
+            color: 'rgba(229, 231, 235, 0.5)'
+          }
+        },
+        x: {
+          ticks: {
+            color: '#6b7280',
+            font: { size: 12 }
+          },
+          grid: {
+            display: false
+          }
+        }
+      }
+    }
+  });
+</script>

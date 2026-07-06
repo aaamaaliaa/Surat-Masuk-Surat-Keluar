@@ -1,0 +1,261 @@
+<%- include('../partials/header') %>
+
+<style>
+  .container-fluid {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+    position: relative;
+  }
+  
+  .container-fluid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(223, 104, 150, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(201, 63, 120, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .container-fluid > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .h2 {
+    color: #1f2937;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  
+  .border-bottom {
+    border-bottom: 2px solid #e5e7eb !important;
+  }
+  
+  .form-label {
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .form-select, .form-control {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0.625rem 0.875rem;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+    color: #4b5563;
+  }
+  
+  .form-select:focus, .form-control:focus {
+    border-color: #6b7280;
+    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.1);
+    outline: none;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 0.625rem 1.25rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(75, 85, 99, 0.3);
+    color: #ffffff;
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(75, 85, 99, 0.4);
+  }
+  
+  .btn-primary i {
+    margin-right: 0.5rem;
+  }
+  
+  .btn-danger {
+    background-color: #ef4444;
+    border: none;
+    border-radius: 8px;
+    padding: 0.625rem 1.25rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+    color: #ffffff;
+  }
+  
+  .btn-danger:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  }
+  
+  .btn-danger i {
+    margin-right: 0.5rem;
+  }
+  
+  .table-responsive {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+  
+  .table {
+    margin-bottom: 0;
+  }
+  
+  .table thead.table-dark th {
+    background-color: #374151;
+    color: #f9fafb;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #4b5563;
+    padding: 1rem 0.75rem;
+  }
+  
+  .table tbody td {
+    color: #4b5563;
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #fafafa;
+  }
+  
+  .table tbody tr {
+    transition: all 0.2s ease;
+  }
+  
+  .table tbody tr:hover {
+    background-color: #f9fafb;
+    transform: scale(1.002);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .badge.bg-primary {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%) !important;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  
+  .badge.bg-success {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%) !important;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  
+  .text-muted {
+    color: #6b7280 !important;
+    font-style: italic;
+  }
+  
+  .row.g-3 {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Arsip Surat</h1>
+  </div>
+
+  <%- include('../partials/messages') %>
+
+  <!-- Form Filter -->
+  <form class="row g-3 mb-4" method="GET" action="/arsip">
+    <div class="col-md-3">
+      <label class="form-label">Jenis Surat</label>
+      <select name="jenis" class="form-select">
+        <option <%= !filter?.jenis || filter.jenis === 'Semua' ? 'selected' : '' %>>Semua</option>
+        <option value="Masuk" <%= filter?.jenis === 'Masuk' ? 'selected' : '' %>>Surat Masuk</option>
+        <option value="Keluar" <%= filter?.jenis === 'Keluar' ? 'selected' : '' %>>Surat Keluar</option>
+      </select>
+    </div>
+    
+    <div class="text-end mb-3">
+  <a href="/arsip/print?<%= new URLSearchParams(filter).toString() %>" target="_blank" class="btn btn-danger">
+    <i class="bi bi-file-earmark-pdf"></i> Cetak PDF
+  </a>
+</div>
+
+    <div class="col-md-3">
+      <label class="form-label">Kata Kunci</label>
+      <input type="text" name="keyword" value="<%= filter?.keyword || '' %>" class="form-control" placeholder="Cari nomor, pihak, perihal...">
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Dari</label>
+      <input type="date" name="start" value="<%= filter?.start || '' %>" class="form-control">
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Sampai</label>
+      <input type="date" name="end" value="<%= filter?.end || '' %>" class="form-control">
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+      <button class="btn btn-primary w-100" type="submit">
+        <i class="bi bi-search"></i> Cari
+      </button>
+    </div>
+  </form>
+
+  <!-- Tabel Arsip -->
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>No</th>
+          <th>No Surat</th>
+          <th>Tanggal</th>
+          <th>Pihak</th>
+          <th>Perihal</th>
+          <th>Jenis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (arsip.length === 0) { %>
+          <tr>
+            <td colspan="6" class="text-center text-muted py-3">Tidak ada data surat</td>
+          </tr>
+        <% } else { %>
+          <% arsip.forEach((s, i) => { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td><%= s.no_surat %></td>
+              <td><%= new Date(s.tgl_surat).toLocaleDateString('id-ID') %></td>
+              <td><%= s.pihak %></td>
+              <td><%= s.perihal %></td>
+              <td>
+                <span class="badge <%= s.jenis === 'Masuk' ? 'bg-primary' : 'bg-success' %>">
+                  <%= s.jenis %>
+                </span>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

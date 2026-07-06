@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> - Aplikasi Surat</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #4b62e9 0%, #7892db 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(0, 0, 0, 0.05) 0%, transparent 30%);
+      pointer-events: none;
+    }
+    
+    body::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 60px,
+        rgba(255, 255, 255, 0.02) 60px,
+        rgba(255, 255, 255, 0.02) 120px
+      );
+      pointer-events: none;
+    }
+    
+    .card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #6b7280, #374151);
+    }
+    
+    h3 {
+      color: #1f2937;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.5rem !important;
+    }
+    
+    .form-label {
+      color: #4b5563;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-control {
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background-color: #f9fafb;
+    }
+    
+    .form-control:focus {
+      border-color: #6b7280;
+      box-shadow: 0 0 0 4px rgba(107, 114, 128, 0.1);
+      background-color: #ffffff;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+      border: none;
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(75, 85, 99, 0.4);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(75, 85, 99, 0.5);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    .alert {
+      border-radius: 10px;
+      border: none;
+      font-size: 0.9rem;
+    }
+    
+    .alert-danger {
+      background-color: #fff5f5;
+      color: #c53030;
+      border-left: 4px solid #fc8181;
+    }
+    
+    .alert-success {
+      background-color: #f0fff4;
+      color: #22543d;
+      border-left: 4px solid #68d391;
+    }
+    
+    .text-muted {
+      color: #6b7280 !important;
+      font-size: 0.85rem !important;
+    }
+    
+    .mb-3 {
+      margin-bottom: 1.25rem !important;
+    }
+    
+    input::placeholder {
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="card p-4">
+    <h3 class="text-center mb-3">Login Admin</h3>
+
+    <% if (messages.error && messages.error.length > 0) { %>
+      <div class="alert alert-danger py-2"><%= messages.error %></div>
+    <% } %>
+    <% if (messages.success && messages.success.length > 0) { %>
+      <div class="alert alert-success py-2"><%= messages.success %></div>
+    <% } %>
+
+    <form action="/auth/login" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" placeholder="Masukkan email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Masukkan password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+
+    <p class="text-center text-muted mt-3 mb-0" style="font-size: 0.9rem;">
+      © <%= new Date().getFullYear() %> Aplikasi Surat Masuk & Keluar
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-4">
+  <h3>Tambah Surat Masuk</h3>
+  <form action="/suratmasuk/add" method="POST" enctype="multipart/form-data" class="mt-3">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <div class="mb-3">
+      <label>No. Surat</label>
+      <input type="text" class="form-control" name="no_surat" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Tanggal Surat</label>
+      <input type="date" class="form-control" name="tgl_surat" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Pengirim</label>
+      <input type="text" class="form-control" name="pengirim" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Perihal</label>
+      <input type="text" class="form-control" name="perihal" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Keterangan</label>
+      <textarea class="form-control" name="keterangan"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Lampiran (opsional)</label>
+      <input type="file" class="form-control" name="lampiran" accept=".pdf,.jpg,.jpeg,.png">
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <a href="/suratmasuk" class="btn btn-secondary">Batal</a>
+      <button type="submit" class="btn btn-primary">Simpan</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>
